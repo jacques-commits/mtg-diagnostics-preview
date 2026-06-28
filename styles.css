@@ -1,0 +1,188 @@
+/* MTG Diagnostics — shared styles
+   Sober B2B diagnostics aesthetic. Deep navy + teal, generous whitespace.
+   No external dependencies except the Inter webfont (with system fallback). */
+
+:root {
+  --navy: #0b1f3a;
+  --navy-2: #102a4c;
+  --teal: #1f9e96;
+  --teal-light: #4fc3bb;
+  --ink: #1a2433;
+  --slate: #4a5568;
+  --muted: #6b7686;
+  --line: #e2e8f0;
+  --bg: #ffffff;
+  --bg-soft: #f5f8fb;
+  --bg-navy-soft: #f0f4f9;
+  --max: 1120px;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(11, 31, 58, 0.08);
+  --shadow-sm: 0 4px 14px rgba(11, 31, 58, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { line-height: 1.2; color: var(--navy); font-weight: 700; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 0.5em; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 0 0 0.6em; }
+h3 { font-size: 1.2rem; margin: 0 0 0.4em; }
+p { margin: 0 0 1em; color: var(--slate); }
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+.section { padding: 72px 0; }
+.section--soft { background: var(--bg-soft); }
+.eyebrow {
+  text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.78rem;
+  font-weight: 700; color: var(--teal); margin: 0 0 10px;
+}
+.lead { font-size: 1.15rem; color: var(--slate); max-width: 60ch; }
+
+/* ---------- Header / nav ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(140%) blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--navy); font-size: 1.15rem; letter-spacing: -0.02em; }
+.brand:hover { text-decoration: none; }
+.brand .mark {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--teal), var(--navy));
+  display: inline-block;
+}
+.brand small { display:block; font-size:0.62rem; font-weight:600; letter-spacing:0.14em; color:var(--muted); text-transform:uppercase; }
+.nav-links { display: flex; gap: 26px; align-items: center; }
+.nav-links a { color: var(--ink); font-weight: 500; font-size: 0.95rem; }
+.nav-links a:hover { color: var(--teal); text-decoration: none; }
+
+.btn {
+  display: inline-block; padding: 12px 22px; border-radius: 999px;
+  font-weight: 600; font-size: 0.95rem; cursor: pointer; border: 1px solid transparent;
+  transition: transform 0.05s ease, box-shadow 0.2s ease;
+}
+.btn:hover { text-decoration: none; }
+.btn--primary { background: var(--teal); color: #fff; box-shadow: var(--shadow-sm); }
+.btn--primary:hover { background: #18857e; }
+.btn--ghost { background: transparent; color: var(--navy); border-color: var(--line); }
+.btn--ghost:hover { border-color: var(--teal); color: var(--teal); }
+.btn--light { background: #fff; color: var(--navy); }
+.btn--light:hover { background: #eef4fa; }
+
+/* ---------- Hero ---------- */
+.hero {
+  background: radial-gradient(1200px 500px at 80% -10%, rgba(31,158,150,0.25), transparent 60%), linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 60%, #0d2647 100%);
+  color: #eaf1f8; position: relative; overflow: hidden;
+}
+.hero .wrap { padding-top: 84px; padding-bottom: 84px; }
+.hero h1 { color: #fff; max-width: 18ch; }
+.hero p { color: #c4d4e6; font-size: 1.2rem; max-width: 56ch; }
+.hero .pill {
+  display:inline-block; padding:6px 14px; border:1px solid rgba(255,255,255,0.22);
+  border-radius:999px; font-size:0.8rem; letter-spacing:0.06em; color:#bfe3df; margin-bottom:22px; text-transform:uppercase; font-weight:600;
+}
+.hero-actions { display:flex; gap:14px; flex-wrap:wrap; margin-top:28px; }
+
+/* ---------- Cards / grids ---------- */
+.grid { display: grid; gap: 22px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 28px; box-shadow: var(--shadow-sm);
+}
+.card h3 { margin-top: 0; }
+.card .tag {
+  display:inline-block; font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+  padding:4px 10px; border-radius:999px; margin-bottom:12px;
+}
+.tag--clinical { background:#e6f4f3; color:#137a73; }
+.tag--wellness { background:#efeaf7; color:#6b4ba8; }
+
+/* product split cards on home */
+.product-card { display:flex; flex-direction:column; }
+.product-card .meta { margin-top:auto; padding-top:18px; }
+
+/* stat blocks */
+.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:24px 0; }
+.stat { background:var(--bg-navy-soft); border-radius:12px; padding:22px; text-align:center; border:1px solid var(--line); }
+.stat .num { font-size:2rem; font-weight:800; color:var(--teal); line-height:1; }
+.stat .lbl { font-size:0.85rem; color:var(--muted); margin-top:8px; }
+
+/* comparison table */
+.table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; }
+table.compare { border-collapse:collapse; width:100%; font-size:0.95rem; }
+table.compare th, table.compare td { padding:14px 18px; text-align:left; border-bottom:1px solid var(--line); }
+table.compare thead th { background:var(--navy); color:#fff; font-weight:600; }
+table.compare tbody tr:last-child td { border-bottom:none; }
+table.compare td.em { font-weight:700; color:var(--navy); }
+
+/* step list */
+.steps { counter-reset: step; display:grid; gap:16px; }
+.step { display:flex; gap:16px; align-items:flex-start; }
+.step .n {
+  flex:0 0 auto; width:34px; height:34px; border-radius:50%; background:var(--teal); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.95rem;
+}
+.step .body h4 { margin:2px 0 4px; }
+.step .body p { margin:0; }
+
+ul.check { list-style:none; padding:0; margin:0; }
+ul.check li { position:relative; padding-left:30px; margin-bottom:12px; color:var(--slate); }
+ul.check li::before {
+  content:"✓"; position:absolute; left:0; top:0; color:var(--teal); font-weight:800;
+}
+
+/* callout / disclaimer boxes */
+.callout {
+  border-left:4px solid var(--teal); background:var(--bg-soft);
+  padding:18px 22px; border-radius:0 12px 12px 0; margin:24px 0;
+}
+.callout.warn { border-left-color:#d9822b; background:#fdf6ee; }
+.callout p:last-child { margin-bottom:0; }
+.source { font-size:0.85rem; color:var(--muted); }
+.source a { color:var(--muted); text-decoration:underline; }
+
+/* ---------- Contact form ---------- */
+.form-grid { display:grid; gap:16px; grid-template-columns:1fr 1fr; }
+.form-grid .full { grid-column:1 / -1; }
+label { display:block; font-weight:600; font-size:0.9rem; margin-bottom:6px; color:var(--ink); }
+input, select, textarea {
+  width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:10px;
+  font:inherit; color:var(--ink); background:#fff;
+}
+input:focus, select:focus, textarea:focus { outline:2px solid var(--teal-light); border-color:var(--teal); }
+.field-note { font-size:0.82rem; color:var(--muted); margin-top:4px; }
+
+/* ---------- Footer ---------- */
+.site-footer { background:var(--navy); color:#c4d4e6; padding:54px 0 30px; margin-top:0; }
+.site-footer h4 { color:#fff; font-size:1rem; margin-bottom:14px; }
+.site-footer a { color:#bcd0e6; }
+.footer-cols { display:grid; grid-template-columns:2fr 1fr 1fr; gap:32px; }
+.footer-disclaimer {
+  border-top:1px solid rgba(255,255,255,0.14); margin-top:34px; padding-top:22px;
+  font-size:0.82rem; color:#8ba6c4; line-height:1.6;
+}
+.footer-disclaimer p { color:#8ba6c4; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .grid-2, .grid-3, .stats, .form-grid, .footer-cols { grid-template-columns: 1fr; }
+  .nav-links { display:none; }
+  .nav-links.compact { display:flex; gap:14px; }
+  .section { padding:52px 0; }
+}

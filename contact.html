@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Request Information | MTG Diagnostics</title>
+  <meta name="description" content="Request information about advanced laboratory testing for your practice. For healthcare providers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="mark"></span><span>MTG Diagnostics<small>An MTG Medical Group company</small></span></a>
+      <nav class="nav-links">
+        <a href="helioliver.html">HelioLiver</a>
+        <a href="proxigene.html">ProxiGene</a>
+        <a href="index.html#why">Why partner</a>
+        <a href="index.html#how">How it works</a>
+        <a class="btn btn--primary" href="contact.html">Request information</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap" style="max-width:760px;">
+      <p class="eyebrow">For healthcare providers</p>
+      <h1 style="font-size:clamp(1.8rem,3.5vw,2.6rem);">Request information</h1>
+      <p class="lead">Tell us a little about your practice and which testing line you&rsquo;d like to learn more about. We&rsquo;ll follow up with the laboratory&rsquo;s materials and answer your questions.</p>
+
+      <div class="callout">
+        <p><strong>Please do not include patient information.</strong> This form is for provider inquiries only. Do not enter any patient names, health information, or test results. This website does not take payment for tests or place orders — ordering and billing are handled directly through the partner laboratory.</p>
+      </div>
+
+      <!-- NOTE (for Jacques): wire this form's action to a no-code form backend
+           (Formspree / Basin / Netlify Forms). It must NOT collect payment or PHI.
+           The action below is a placeholder. -->
+      <form action="https://formspree.io/f/REPLACE_WITH_FORM_ID" method="POST" style="margin-top:8px;">
+        <div class="form-grid">
+          <div>
+            <label for="practice">Practice / clinic name</label>
+            <input id="practice" name="practice" type="text" required />
+          </div>
+          <div>
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" required />
+          </div>
+          <div>
+            <label for="role">Your role</label>
+            <input id="role" name="role" type="text" placeholder="e.g. Physician, Practice Manager" />
+          </div>
+          <div>
+            <label for="specialty">Specialty / practice type</label>
+            <input id="specialty" name="specialty" type="text" placeholder="e.g. Hepatology, Med spa" />
+          </div>
+          <div>
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" required />
+          </div>
+          <div>
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" />
+          </div>
+          <div class="full">
+            <label for="interest">Which testing line are you interested in?</label>
+            <select id="interest" name="interest">
+              <option value="HelioLiver">HelioLiver (HCC surveillance)</option>
+              <option value="ProxiGene">ProxiGene (wellness panel)</option>
+              <option value="Both">Both</option>
+              <option value="Not sure">Not sure yet</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="message">Anything you&rsquo;d like us to know? (optional)</label>
+            <textarea id="message" name="message" rows="4" placeholder="Please do not include any patient information."></textarea>
+            <p class="field-note">Provider inquiries only — no patient information, please.</p>
+          </div>
+        </div>
+        <div style="margin-top:22px;">
+          <button class="btn btn--primary" type="submit">Send request</button>
+        </div>
+      </form>
+
+      <p class="source" style="margin-top:26px;">Prefer to reach us directly? Add your preferred business email/phone here before launch.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div><h4>MTG Diagnostics</h4><p>An independent distribution partner helping provider practices access advanced laboratory testing through our partner laboratory, HealthSpan360.</p></div>
+        <div><h4>Testing</h4><p><a href="helioliver.html">HelioLiver LDT</a><br /><a href="proxigene.html">ProxiGene</a></p></div>
+        <div><h4>Company</h4><p><a href="index.html#why">Why partner</a><br /><a href="contact.html">Request information</a></p></div>
+      </div>
+      <div class="footer-disclaimer">
+        <p><strong>Important information.</strong> MTG Diagnostics is a service of MTG Medical Group, LLC, an independent distribution partner. It is not a clinical laboratory and does not perform testing, practice medicine, or provide medical advice. The tests described are performed by a CLIA-certified laboratory partner. This website is informational, intended for healthcare providers, does not take payment for tests, and does not collect patient health information.</p>
+        <p>&copy; 2026 MTG Medical Group, LLC.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
